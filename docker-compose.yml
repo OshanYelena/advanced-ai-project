@@ -1,0 +1,18 @@
+services:
+  agent_a:
+    build:
+      context: .
+      dockerfile: docker/agent.Dockerfile
+    ports: ["8001:8001"]
+  agent_b:
+    build:
+      context: .
+      dockerfile: docker/agent.Dockerfile
+    ports: ["8002:8001"]
+    command: ["uvicorn", "agents.agent_b_service:app", "--host", "0.0.0.0", "--port", "8001"]
+  hub:
+    build:
+      context: .
+      dockerfile: docker/hub.Dockerfile
+    ports: ["8010:8010"]
+    depends_on: [agent_a, agent_b]

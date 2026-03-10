@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<rdf:RDF
+  xmlns="http://ontoA.example.org#"
+  xml:base="http://ontoA.example.org"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+
+  <owl:Ontology rdf:about="http://ontoA.example.org"/>
+
+  <!-- Classes -->
+  <owl:Class rdf:about="#Hotel">
+    <rdfs:label>Hotel</rdfs:label>
+    <rdfs:comment>A commercial establishment providing lodging, often with services.</rdfs:comment>
+    <skos:altLabel>Inn</skos:altLabel>
+    <skos:altLabel>Lodging House</skos:altLabel>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Room">
+    <rdfs:label>Room</rdfs:label>
+    <rdfs:comment>Private sleeping area within a hotel or lodging provider.</rdfs:comment>
+    <skos:altLabel>Guest Room</skos:altLabel>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Amenity">
+    <rdfs:label>Amenity</rdfs:label>
+    <rdfs:comment>A feature or facility provided to enhance guest comfort.</rdfs:comment>
+    <skos:altLabel>Facility</skos:altLabel>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Booking">
+    <rdfs:label>Booking</rdfs:label>
+    <rdfs:comment>A commitment to reserve a room or service at a hotel.</rdfs:comment>
+    <skos:altLabel>Reservation</skos:altLabel>
+  </owl:Class>
+
+  <owl:Class rdf:about="#Price">
+    <rdfs:label>Price</rdfs:label>
+    <rdfs:comment>Monetary amount charged for a room or service.</rdfs:comment>
+    <skos:altLabel>Rate</skos:altLabel>
+    <skos:altLabel>Cost</skos:altLabel>
+  </owl:Class>
+
+  <!-- Simple hierarchy -->
+  <owl:Class rdf:about="#Suite">
+    <rdfs:label>Suite</rdfs:label>
+    <rdfs:comment>A larger or premium type of room.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="#Room"/>
+  </owl:Class>
+
+  <!-- Object Properties -->
+  <owl:ObjectProperty rdf:about="#hasRoom">
+    <rdfs:label>hasRoom</rdfs:label>
+    <rdfs:domain rdf:resource="#Hotel"/>
+    <rdfs:range rdf:resource="#Room"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#hasAmenity">
+    <rdfs:label>hasAmenity</rdfs:label>
+    <rdfs:domain rdf:resource="#Hotel"/>
+    <rdfs:range rdf:resource="#Amenity"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#books">
+    <rdfs:label>books</rdfs:label>
+    <rdfs:domain rdf:resource="#Booking"/>
+    <rdfs:range rdf:resource="#Room"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#hasPrice">
+    <rdfs:label>hasPrice</rdfs:label>
+    <rdfs:domain rdf:resource="#Room"/>
+    <rdfs:range rdf:resource="#Price"/>
+  </owl:ObjectProperty>
+
+</rdf:RDF>

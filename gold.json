@@ -1,0 +1,8 @@
+[
+  {"src_iri": "http://ontoA.example.org#Hotel",  "tgt_iri": "http://ontoB.example.org#Accommodation"},
+  {"src_iri": "http://ontoA.example.org#Room",   "tgt_iri": "http://ontoB.example.org#AccommodationUnit"},
+  {"src_iri": "http://ontoA.example.org#Amenity","tgt_iri": "http://ontoB.example.org#Facility"},
+  {"src_iri": "http://ontoA.example.org#Booking","tgt_iri": "http://ontoB.example.org#Reservation"},
+  {"src_iri": "http://ontoA.example.org#Price",  "tgt_iri": "http://ontoB.example.org#Cost"},
+  {"src_iri": "http://ontoA.example.org#Suite",  "tgt_iri": "http://ontoB.example.org#SuiteUnit"}
+]
